@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
-const WS = "ws://localhost:8000/ws";
-const API = "http://localhost:8000";
+const host = import.meta.env.VITE_API_HOST || "http://localhost:8000";
+const WS  = host.replace("http", "ws") + "/ws";
+const API = host;
 
 // ── Palette ──────────────────────────────────────────────
 const P = {
